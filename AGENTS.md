@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+
+- Keep the single-screen avatar studio and its page-specific interactions in the home route, with visual tokens in the global stylesheet; this keeps the preview and settings cohesive across screen sizes.
