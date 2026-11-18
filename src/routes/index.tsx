@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Camera, Download, Palette, ShieldCheck, Sparkles, Star, Zap } from "lucide-react";
+import { ArrowRight, Camera, Download, Palette, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero-landing.jpg";
+import hero from "@/assets/hero-meadow.jpg";
 import avatarEastAsian from "@/assets/avatar-east-asian.jpg";
 import avatarMan from "@/assets/avatar-man.jpg";
 import avatarWoman from "@/assets/avatar-preview.jpg";
@@ -43,46 +43,36 @@ const steps = [
 function Landing() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-border/60 bg-background/60 px-5 py-2.5 shadow-sm backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-5">
+        <nav className="flex w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-border/50 bg-background/70 py-2 pl-5 pr-2 shadow-lg backdrop-blur-xl">
           <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground"><Sparkles className="size-4" /></span>
+            <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span>
             Auri
           </Link>
-          <div className="hidden gap-7 text-sm text-muted-foreground md:flex">
+          <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
             <a href="#features" className="hover:text-foreground">Features</a>
             <a href="#gallery" className="hover:text-foreground">Gallery</a>
             <a href="#how" className="hover:text-foreground">How it works</a>
           </div>
-          <Button asChild size="sm" className="rounded-full"><Link to="/studio">Open studio</Link></Button>
+          <Button asChild size="sm" className="rounded-full bg-foreground px-5 text-background hover:bg-foreground/90"><Link to="/studio">Open studio</Link></Button>
         </nav>
       </header>
 
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={hero} alt="Portrait transforming into an AI avatar with glowing light particles" width={1920} height={1088} className="absolute inset-0 size-full object-cover object-[70%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pt-24">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-              <Sparkles className="size-3.5 text-primary" /> New: cinematic styles
-            </span>
-            <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
-              You, beautifully<br /><span className="text-primary">reimagined.</span>
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground md:text-xl">Turn a single photo into studio-quality AI avatars. Effortless, private and made to feel like magic.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-12 rounded-full px-7 text-base shadow-lg"><Link to="/studio">Create your avatar <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-full bg-background/60 px-7 text-base backdrop-blur"><a href="#gallery">See examples</a></Button>
-            </div>
-            <div className="mt-10 flex items-center gap-3 text-sm text-muted-foreground">
-              <div className="flex -space-x-2">
-                {gallery.map((g) => <img key={g.name} src={g.img} alt="" className="size-8 rounded-full border-2 border-background object-cover" />)}
-              </div>
-              <span className="flex items-center gap-1"><Star className="size-4 fill-primary text-primary" /> Loved by 40,000+ creators</span>
-            </div>
+      <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden text-center">
+        <img src={hero} alt="Alpine valley meadow with wildflowers at golden hour" width={1920} height={1088} className="absolute inset-0 size-full object-cover object-bottom" />
+        <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-background/80 via-background/30 to-transparent" />
+        <div className="relative -mt-24 px-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/70 px-3 py-1 text-xs font-medium backdrop-blur">
+            Auri 2.0 is here 🚀
+          </span>
+          <h1 className="mt-6 text-5xl font-semibold tracking-tight text-foreground md:text-7xl">Avatars with ease.</h1>
+          <p className="mx-auto mt-5 max-w-md text-lg text-foreground/80">Studio-quality portraits from a single photo.<br />Simple, private, beautiful.</p>
+          <div className="mt-8 flex items-center justify-center gap-6">
+            <Button asChild size="lg" className="h-11 rounded-full bg-background px-6 text-foreground shadow-xl hover:bg-background/90"><Link to="/studio">Get started <ArrowRight /></Link></Button>
+            <a href="#gallery" className="text-sm font-medium text-foreground hover:opacity-70">See examples</a>
           </div>
         </div>
+        <a href="#features" className="absolute bottom-8 rounded-full border border-background/30 bg-foreground/30 px-4 py-1.5 text-[11px] tracking-[0.3em] text-background backdrop-blur">SCROLL ↓</a>
       </section>
 
       <section id="features" className="mx-auto max-w-6xl px-6 py-28">
