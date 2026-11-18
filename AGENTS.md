@@ -31,4 +31,4 @@ use the editor.
 
 ## Application structure
 
-- Keep the single-screen avatar studio and its page-specific interactions in the home route, with visual tokens in the global stylesheet; this keeps the preview and settings cohesive across screen sizes.
+- Landing page lives in the home route; the interactive avatar studio lives in /studio. Visual tokens stay in the global stylesheet.
