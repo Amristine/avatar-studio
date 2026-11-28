@@ -10,10 +10,10 @@ import avatarWoman from "@/assets/avatar-preview.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Auri — Beautiful AI Avatars in Seconds" },
-      { name: "description", content: "Turn one photo into stunning, studio-quality AI avatars. Simple, private and beautifully designed." },
-      { property: "og:title", content: "Auri — Beautiful AI Avatars in Seconds" },
-      { property: "og:description", content: "Turn one photo into stunning, studio-quality AI avatars." },
+      { title: "Auri — Create Your AI Avatar" },
+      { name: "description", content: "Transform a photo into a polished AI portrait. Explore different styles and create an avatar that feels like you." },
+      { property: "og:title", content: "Auri — Create Your AI Avatar" },
+      { property: "og:description", content: "Turn a photo into a portrait that feels like you." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,10 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: Camera, title: "One photo is enough", text: "Upload a single selfie and Auri handles lighting, framing and detail." },
-  { icon: Palette, title: "Dozens of styles", text: "Editorial, cinematic, soft pastel, professional — switch looks instantly." },
-  { icon: Zap, title: "Ready in seconds", text: "No waiting rooms. Preview changes live as you tweak them." },
-  { icon: ShieldCheck, title: "Private by design", text: "Your photos stay yours. Nothing is shared without your say." },
+  { icon: Camera, title: "Start with one photo", text: "Choose a photo and let Auri turn it into a fresh portrait." },
+  { icon: Palette, title: "Find your style", text: "Explore creative, cinematic and professional portrait looks." },
+  { icon: Zap, title: "Create in a few steps", text: "Choose your look, make your portrait and preview the result." },
+  { icon: ShieldCheck, title: "Your photos, your choice", text: "You stay in control of the photos you choose to upload and share." },
 ];
 
 const gallery = [
@@ -35,9 +35,9 @@ const gallery = [
 ];
 
 const steps = [
-  { n: "01", title: "Upload", text: "Pick a clear photo of yourself." },
-  { n: "02", title: "Style", text: "Choose a look, background and mood." },
-  { n: "03", title: "Download", text: "Export a crisp portrait, ready to share." },
+  { n: "01", title: "Add a photo", text: "Choose a clear photo to use as your starting point." },
+  { n: "02", title: "Choose a look", text: "Pick a style and make it your own." },
+  { n: "03", title: "Save your portrait", text: "Preview your result and download your new avatar." },
 ];
 
 function Landing() {
@@ -51,7 +51,7 @@ function Landing() {
           </Link>
           <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
             <a href="#features" className="hover:text-foreground">Features</a>
-            <a href="#gallery" className="hover:text-foreground">Gallery</a>
+            <a href="#gallery" className="hover:text-foreground">Examples</a>
             <a href="#how" className="hover:text-foreground">How it works</a>
           </div>
           <Button asChild size="sm" className="rounded-full bg-foreground px-5 text-background hover:bg-foreground/90"><Link to="/studio">Open studio</Link></Button>
@@ -63,13 +63,13 @@ function Landing() {
         <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-background/80 via-background/30 to-transparent" />
         <div className="relative -mt-24 px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/70 px-3 py-1 text-xs font-medium backdrop-blur">
-            Auri 2.0 is here 🚀
+            Meet Auri — your AI portrait studio
           </span>
-          <h1 className="mt-6 text-5xl font-semibold tracking-tight text-foreground md:text-7xl">Avatars with ease.</h1>
-          <p className="mx-auto mt-5 max-w-md text-lg text-foreground/80">Studio-quality portraits from a single photo.<br />Simple, private, beautiful.</p>
+          <h1 className="mt-6 text-5xl font-semibold tracking-tight text-foreground md:text-7xl">A new look. Still you.</h1>
+          <p className="mx-auto mt-5 max-w-md text-lg text-foreground/80">Turn a single photo into a portrait with personality.<br />Explore styles. Find your look. Make it yours.</p>
           <div className="mt-8 flex items-center justify-center gap-6">
-            <Button asChild size="lg" className="h-11 rounded-full bg-background px-6 text-foreground shadow-xl hover:bg-background/90"><Link to="/studio">Get started <ArrowRight /></Link></Button>
-            <a href="#gallery" className="text-sm font-medium text-foreground hover:opacity-70">See examples</a>
+            <Button asChild size="lg" className="h-11 rounded-full bg-background px-6 text-foreground shadow-xl hover:bg-background/90"><Link to="/studio">Create your avatar <ArrowRight /></Link></Button>
+            <a href="#gallery" className="text-sm font-medium text-foreground hover:opacity-70">Explore examples</a>
           </div>
         </div>
         <a href="#features" className="absolute bottom-8 rounded-full border border-background/30 bg-foreground/30 px-4 py-1.5 text-[11px] tracking-[0.3em] text-background backdrop-blur">SCROLL ↓</a>
@@ -83,8 +83,8 @@ function Landing() {
 
         <div className="relative">
           <section id="features" className="mx-auto max-w-6xl px-6 py-28">
-            <span className="inline-flex rounded-full border border-background/60 bg-background/40 px-3 py-1 text-xs font-medium backdrop-blur-xl">Features</span>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Everything you need. Nothing you don't.</h2>
+            <span className="inline-flex rounded-full border border-background/60 bg-background/40 px-3 py-1 text-xs font-medium backdrop-blur-xl">The Auri experience</span>
+            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Your photo is the beginning. Your style makes it yours.</h2>
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {features.map(({ icon: Icon, title, text }) => (
                 <div key={title} className="rounded-[1.75rem] border border-background/60 bg-background/35 p-6 shadow-[0_8px_32px_-8px_color-mix(in_oklab,var(--foreground)_18%,transparent)] backdrop-blur-2xl backdrop-saturate-150 transition duration-300 hover:-translate-y-1 hover:bg-background/50">
@@ -100,10 +100,10 @@ function Landing() {
             <div className="rounded-[2.5rem] border border-background/60 bg-background/30 p-6 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 md:p-10">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Made with Auri</h2>
-                  <p className="mt-3 text-foreground/70">Real looks, created in seconds.</p>
+                  <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Auri, in every style</h2>
+                  <p className="mt-3 text-foreground/70">A few of the looks you can explore.</p>
                 </div>
-                <Button asChild variant="outline" className="rounded-full border-background/70 bg-background/50 backdrop-blur"><Link to="/studio">Try it yourself <ArrowRight /></Link></Button>
+                <Button asChild variant="outline" className="rounded-full border-background/70 bg-background/50 backdrop-blur"><Link to="/studio">Create your own <ArrowRight /></Link></Button>
               </div>
               <div className="mt-10 grid gap-5 md:grid-cols-3">
                 {gallery.map((g) => (
@@ -120,7 +120,7 @@ function Landing() {
           </section>
 
           <section id="how" className="mx-auto max-w-6xl px-6 py-28">
-            <h2 className="text-center text-4xl font-semibold tracking-tight md:text-5xl">Three taps to a new you.</h2>
+            <h2 className="text-center text-4xl font-semibold tracking-tight md:text-5xl">From photo to portrait in three steps.</h2>
             <div className="mt-14 grid gap-5 md:grid-cols-3">
               {steps.map((s) => (
                 <div key={s.n} className="relative overflow-hidden rounded-[1.75rem] border border-background/60 bg-background/35 p-8 shadow-lg backdrop-blur-2xl backdrop-saturate-150">
@@ -137,14 +137,14 @@ function Landing() {
             <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-background/40 shadow-2xl">
               <img src={hero} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
               <div className="relative m-3 rounded-[2rem] border border-background/50 bg-background/30 px-8 py-20 text-center backdrop-blur-xl md:m-6">
-                <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Your best portrait is one photo away.</h2>
-                <p className="mx-auto mt-4 max-w-lg text-foreground/75">Start free. No sign-up needed to try the studio.</p>
-                <Button asChild size="lg" className="mt-9 h-12 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/90"><Link to="/studio"><Download /> Start creating</Link></Button>
+                <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Ready to see a different side of you?</h2>
+                <p className="mx-auto mt-4 max-w-lg text-foreground/75">Bring one photo. Explore a new portrait style with Auri.</p>
+                <Button asChild size="lg" className="mt-9 h-12 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/90"><Link to="/studio"><Download /> Create your avatar</Link></Button>
               </div>
             </div>
           </section>
 
-          <footer className="mx-auto mb-8 max-w-fit rounded-full border border-background/60 bg-background/40 px-6 py-3 text-center text-sm text-foreground/70 backdrop-blur-xl">© 2026 Auri. Crafted with care.</footer>
+          <footer className="mx-auto mb-8 max-w-fit rounded-full border border-background/60 bg-background/40 px-6 py-3 text-center text-sm text-foreground/70 backdrop-blur-xl">© 2026 Auri. Made for your next look.</footer>
         </div>
       </div>
     </div>
