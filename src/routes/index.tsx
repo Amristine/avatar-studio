@@ -1,8 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Camera, Download, Palette, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Camera,
+  Check,
+  LockKeyhole,
+  Palette,
+  Sparkles,
+  WandSparkles,
+  Zap,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero-meadow.jpg";
 import avatarEastAsian from "@/assets/avatar-east-asian.jpg";
 import avatarMan from "@/assets/avatar-man.jpg";
 import avatarWoman from "@/assets/avatar-preview.jpg";
@@ -10,10 +18,10 @@ import avatarWoman from "@/assets/avatar-preview.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Auri — Beautiful AI Avatars in Seconds" },
-      { name: "description", content: "Turn one photo into stunning, studio-quality AI avatars. Simple, private and beautifully designed." },
-      { property: "og:title", content: "Auri — Beautiful AI Avatars in Seconds" },
-      { property: "og:description", content: "Turn one photo into stunning, studio-quality AI avatars." },
+      { title: "Auri — Your portrait, reimagined" },
+      { name: "description", content: "Create polished, studio-quality AI portraits from a single photo with Auri." },
+      { property: "og:title", content: "Auri — Your portrait, reimagined" },
+      { property: "og:description", content: "Create polished, studio-quality AI portraits from a single photo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,131 +30,187 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: Camera, title: "One photo is enough", text: "Upload a single selfie and Auri handles lighting, framing and detail." },
-  { icon: Palette, title: "Dozens of styles", text: "Editorial, cinematic, soft pastel, professional — switch looks instantly." },
-  { icon: Zap, title: "Ready in seconds", text: "No waiting rooms. Preview changes live as you tweak them." },
-  { icon: ShieldCheck, title: "Private by design", text: "Your photos stay yours. Nothing is shared without your say." },
+  { icon: Camera, title: "Start with one photo", text: "A clear selfie is all you need. Auri takes care of the finishing touches." },
+  { icon: Palette, title: "Find your look", text: "Move between natural, editorial and cinematic styles in a few clicks." },
+  { icon: Zap, title: "A faster creative flow", text: "See your choices come together in a live portrait preview." },
+  { icon: LockKeyhole, title: "Made to feel private", text: "Your portrait stays in your hands. Export it when it feels right." },
 ];
 
-const gallery = [
-  { img: avatarWoman, name: "Maya", style: "Editorial" },
-  { img: avatarMan, name: "Leo", style: "Studio" },
-  { img: avatarEastAsian, name: "Aiko", style: "Soft light" },
-];
-
-const steps = [
-  { n: "01", title: "Upload", text: "Pick a clear photo of yourself." },
-  { n: "02", title: "Style", text: "Choose a look, background and mood." },
-  { n: "03", title: "Download", text: "Export a crisp portrait, ready to share." },
+const portraits = [
+  { image: avatarWoman, name: "Maya Chen", style: "Editorial" },
+  { image: avatarMan, name: "Alex Rivera", style: "Studio light" },
+  { image: avatarEastAsian, name: "Hana Park", style: "Soft natural" },
 ];
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-5">
-        <nav className="flex w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-border/50 bg-background/70 py-2 pl-5 pr-2 shadow-lg backdrop-blur-xl">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span>
-            Auri
+    <div className="auri-landing min-h-screen overflow-hidden bg-background text-foreground">
+      <header className="landing-header sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+        <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+          <Link to="/" className="flex items-center gap-2.5 text-[21px] font-semibold tracking-[-0.06em]">
+            <span className="grid size-9 place-items-center rounded-xl bg-foreground text-background"><Sparkles size={17} /></span>
+            auri<span className="-ml-2 text-primary">.</span>
           </Link>
-          <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
-            <a href="#features" className="hover:text-foreground">Features</a>
-            <a href="#gallery" className="hover:text-foreground">Gallery</a>
-            <a href="#how" className="hover:text-foreground">How it works</a>
+          <div className="hidden items-center gap-9 text-[13px] font-medium text-muted-foreground md:flex">
+            <a href="#features" className="transition hover:text-foreground">Features</a>
+            <a href="#inspiration" className="transition hover:text-foreground">Inspiration</a>
+            <a href="#how-it-works" className="transition hover:text-foreground">How it works</a>
           </div>
-          <Button asChild size="sm" className="rounded-full bg-foreground px-5 text-background hover:bg-foreground/90"><Link to="/studio">Open studio</Link></Button>
+          <Button asChild className="h-10 rounded-full px-5 text-[13px] shadow-sm">
+            <Link to="/studio">Open studio <ArrowRight size={15} /></Link>
+          </Button>
         </nav>
       </header>
 
-      <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden text-center">
-        <img src={hero} alt="Alpine valley meadow with wildflowers at golden hour" width={1920} height={1088} className="absolute inset-0 size-full object-cover object-bottom" />
-        <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-background/80 via-background/30 to-transparent" />
-        <div className="relative -mt-24 px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/70 px-3 py-1 text-xs font-medium backdrop-blur">
-            Auri 2.0 is here 🚀
-          </span>
-          <h1 className="mt-6 text-5xl font-semibold tracking-tight text-foreground md:text-7xl">Avatars with ease.</h1>
-          <p className="mx-auto mt-5 max-w-md text-lg text-foreground/80">Studio-quality portraits from a single photo.<br />Simple, private, beautiful.</p>
-          <div className="mt-8 flex items-center justify-center gap-6">
-            <Button asChild size="lg" className="h-11 rounded-full bg-background px-6 text-foreground shadow-xl hover:bg-background/90"><Link to="/studio">Get started <ArrowRight /></Link></Button>
-            <a href="#gallery" className="text-sm font-medium text-foreground hover:opacity-70">See examples</a>
+      <main>
+        <section className="relative mx-auto grid min-h-[690px] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8 lg:py-24">
+          <div className="relative z-10 max-w-[570px]">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground shadow-sm">
+              <span className="size-1.5 rounded-full bg-primary" />
+              A MORE PERSONAL KIND OF PORTRAIT
+            </div>
+            <h1 className="text-[clamp(3.5rem,7vw,6.4rem)] font-semibold leading-[0.98] tracking-[-0.075em]">
+              Your portrait,<br /><span className="text-primary">reimagined.</span>
+            </h1>
+            <p className="mt-7 max-w-[440px] text-[16px] leading-7 text-muted-foreground sm:text-[18px] sm:leading-8">
+              A studio-quality portrait starts with one photo. Find a style that feels like you, make it yours, and take it anywhere.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Button asChild size="lg" className="h-[52px] rounded-full px-7 text-sm shadow-[0_10px_28px_-12px_var(--primary)]">
+                <Link to="/studio">Create your portrait <ArrowRight size={16} /></Link>
+              </Button>
+              <a href="#inspiration" className="inline-flex h-12 items-center gap-2 px-2 text-[13px] font-semibold text-foreground transition hover:text-primary">
+                Explore the looks <span aria-hidden="true">↘</span>
+              </a>
+            </div>
+            <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-border pt-6 text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><Check size={14} className="text-primary" /> No design skills needed</span>
+              <span className="inline-flex items-center gap-2"><LockKeyhole size={13} className="text-primary" /> Private by design</span>
+            </div>
           </div>
-        </div>
-        <a href="#features" className="absolute bottom-8 rounded-full border border-background/30 bg-foreground/30 px-4 py-1.5 text-[11px] tracking-[0.3em] text-background backdrop-blur">SCROLL ↓</a>
-      </section>
 
-      <div className="relative overflow-hidden">
-        <img src={hero} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background/80" />
-        <div className="pointer-events-none absolute -left-32 top-40 size-96 rounded-full bg-primary/25 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 top-[55%] size-[28rem] rounded-full bg-accent/40 blur-3xl" />
+          <div className="hero-art relative mx-auto w-full max-w-[650px]">
+            <div className="absolute -right-10 top-10 size-64 rounded-full bg-primary/10 blur-[90px]" />
+            <div className="absolute -bottom-12 left-0 size-64 rounded-full bg-[oklch(0.88_0.07_225/0.55)] blur-[90px]" />
+            <div className="relative grid grid-cols-[1fr_0.78fr] items-center gap-3 sm:gap-5">
+              <figure className="hero-portrait-main relative overflow-hidden rounded-[28px] border border-white/70 bg-[#e8e6e2] p-2 shadow-[0_28px_80px_-32px_rgba(27,31,45,0.32)] sm:rounded-[34px] sm:p-3">
+                <img src={avatarWoman} alt="Editorial AI portrait example" width={896} height={1120} className="aspect-[0.79] w-full rounded-[21px] object-cover sm:rounded-[26px]" />
+                <figcaption className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-2xl border border-white/50 bg-white/75 px-4 py-3 backdrop-blur-xl sm:inset-x-6 sm:bottom-6">
+                  <span><span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#777780]">AURI PORTRAIT</span><span className="mt-0.5 block text-sm font-semibold text-[#20212a]">The editorial look</span></span>
+                  <span className="grid size-8 place-items-center rounded-full bg-[#252631] text-white"><Sparkles size={14} /></span>
+                </figcaption>
+              </figure>
+              <div className="flex flex-col gap-3 sm:gap-5">
+                <figure className="relative -translate-y-5 overflow-hidden rounded-[24px] border border-white/70 bg-white p-2 shadow-[0_20px_55px_-28px_rgba(27,31,45,0.3)] sm:rounded-[30px] sm:p-2.5">
+                  <img src={avatarMan} alt="Studio AI portrait example" width={896} height={1120} className="aspect-[0.88] w-full rounded-[18px] object-cover sm:rounded-[23px]" />
+                  <figcaption className="px-1 pb-1 pt-3 text-[11px] font-semibold text-foreground">Studio light <span className="ml-1 font-normal text-muted-foreground">01</span></figcaption>
+                </figure>
+                <figure className="relative translate-x-2 overflow-hidden rounded-[24px] border border-white/70 bg-white p-2 shadow-[0_20px_55px_-28px_rgba(27,31,45,0.3)] sm:rounded-[30px] sm:p-2.5">
+                  <img src={avatarEastAsian} alt="Soft natural AI portrait example" width={896} height={1120} className="aspect-[0.88] w-full rounded-[18px] object-cover sm:rounded-[23px]" />
+                  <figcaption className="px-1 pb-1 pt-3 text-[11px] font-semibold text-foreground">Soft natural <span className="ml-1 font-normal text-muted-foreground">02</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <div className="absolute -bottom-7 left-2 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-4 py-2.5 text-[11px] font-semibold text-foreground shadow-xl backdrop-blur-xl sm:left-8">
+              <span className="grid size-6 place-items-center rounded-full bg-primary/10 text-primary"><WandSparkles size={13} /></span>
+              Made to look like you
+            </div>
+          </div>
+        </section>
 
-        <div className="relative">
-          <section id="features" className="mx-auto max-w-6xl px-6 py-28">
-            <span className="inline-flex rounded-full border border-background/60 bg-background/40 px-3 py-1 text-xs font-medium backdrop-blur-xl">Features</span>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Everything you need. Nothing you don't.</h2>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {features.map(({ icon: Icon, title, text }) => (
-                <div key={title} className="rounded-[1.75rem] border border-background/60 bg-background/35 p-6 shadow-[0_8px_32px_-8px_color-mix(in_oklab,var(--foreground)_18%,transparent)] backdrop-blur-2xl backdrop-saturate-150 transition duration-300 hover:-translate-y-1 hover:bg-background/50">
-                  <span className="grid size-12 place-items-center rounded-2xl border border-background/70 bg-background/60 text-primary shadow-sm backdrop-blur"><Icon className="size-5" /></span>
-                  <h3 className="mt-5 font-semibold">{title}</h3>
-                  <p className="mt-2 text-sm text-foreground/70">{text}</p>
-                </div>
+        <section id="features" className="border-y border-border/70 bg-card/65">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="max-w-[560px]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">A LITTLE MORE YOU</p>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl">The details make<br />the portrait.</h2>
+              <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">A thoughtful set of tools to help you shape a portrait that feels considered, not overdone.</p>
+            </div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {features.map(({ icon: Icon, title, text }, index) => (
+                <article key={title} className="feature-card rounded-[22px] border border-border/80 bg-background p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-11 place-items-center rounded-[14px] bg-primary/10 text-primary"><Icon size={19} /></span>
+                    <span className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground/70">0{index + 1}</span>
+                  </div>
+                  <h3 className="mt-8 text-[15px] font-semibold tracking-tight">{title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-muted-foreground">{text}</p>
+                </article>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="gallery" className="mx-auto max-w-6xl px-6 py-20">
-            <div className="rounded-[2.5rem] border border-background/60 bg-background/30 p-6 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 md:p-10">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Made with Auri</h2>
-                  <p className="mt-3 text-foreground/70">Real looks, created in seconds.</p>
-                </div>
-                <Button asChild variant="outline" className="rounded-full border-background/70 bg-background/50 backdrop-blur"><Link to="/studio">Try it yourself <ArrowRight /></Link></Button>
-              </div>
-              <div className="mt-10 grid gap-5 md:grid-cols-3">
-                {gallery.map((g) => (
-                  <figure key={g.name} className="group relative overflow-hidden rounded-[2rem] border border-background/60 shadow-xl">
-                    <img src={g.img} alt={`${g.name} avatar in ${g.style} style`} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
-                    <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-2xl border border-background/50 bg-background/45 px-4 py-3 backdrop-blur-xl backdrop-saturate-150">
-                      <span className="font-medium">{g.name}</span>
-                      <span className="rounded-full bg-background/60 px-2.5 py-0.5 text-xs text-foreground/70">{g.style}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+        <section id="inspiration" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">A FEW DIRECTIONS</p>
+              <h2 className="mt-4 text-4xl font-semibold tracking-[-0.055em] sm:text-5xl">Different moods.<br className="sm:hidden" /> Same you.</h2>
             </div>
-          </section>
+            <Button asChild variant="outline" className="h-11 rounded-full border-border px-5 text-xs">
+              <Link to="/studio">Try a style <ArrowRight size={14} /></Link>
+            </Button>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {portraits.map((portrait, index) => (
+              <figure key={portrait.name} className="portrait-showcase group relative overflow-hidden rounded-[24px] border border-border bg-card p-2 shadow-sm">
+                <img src={portrait.image} alt={`${portrait.style} portrait example`} loading="lazy" width={896} height={1120} className="aspect-[0.88] w-full rounded-[18px] object-cover transition duration-700 group-hover:scale-[1.025]" />
+                <figcaption className="flex items-center justify-between px-3 pb-3 pt-4">
+                  <span><span className="block text-[13px] font-semibold">{portrait.name}</span><span className="mt-1 block text-[11px] text-muted-foreground">{portrait.style}</span></span>
+                  <span className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground transition group-hover:border-primary group-hover:text-primary"><ArrowRight size={15} /></span>
+                </figcaption>
+                <span className="absolute left-5 top-5 rounded-full border border-white/50 bg-white/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.13em] text-[#34343b] backdrop-blur-md">Look 0{index + 1}</span>
+              </figure>
+            ))}
+          </div>
+        </section>
 
-          <section id="how" className="mx-auto max-w-6xl px-6 py-28">
-            <h2 className="text-center text-4xl font-semibold tracking-tight md:text-5xl">Three taps to a new you.</h2>
-            <div className="mt-14 grid gap-5 md:grid-cols-3">
-              {steps.map((s) => (
-                <div key={s.n} className="relative overflow-hidden rounded-[1.75rem] border border-background/60 bg-background/35 p-8 shadow-lg backdrop-blur-2xl backdrop-saturate-150">
-                  <span className="absolute -right-2 -top-6 text-8xl font-semibold text-foreground/5">{s.n}</span>
-                  <span className="inline-grid size-10 place-items-center rounded-full bg-foreground text-sm font-semibold text-background">{s.n}</span>
-                  <h3 className="mt-5 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-foreground/70">{s.text}</p>
-                </div>
+        <section id="how-it-works" className="bg-[#20232d] text-white">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:py-24">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b9b5ff]">SIMPLE BY DESIGN</p>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl">Three steps.<br />One very you portrait.</h2>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-white/60">No complicated controls or endless tweaking. Just a clear, considered creative flow.</p>
+              <Button asChild className="mt-8 h-12 rounded-full bg-white px-6 text-sm text-[#20232d] hover:bg-white/90">
+                <Link to="/studio">Open your studio <ArrowRight size={15} /></Link>
+              </Button>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                { n: "01", title: "Choose a photo", text: "Start with a clear portrait or try one of the examples." },
+                { n: "02", title: "Make it yours", text: "Pick a mood, background and name for your look." },
+                { n: "03", title: "Take it with you", text: "Export your finished portrait in high resolution." },
+              ].map((step) => (
+                <article key={step.n} className="rounded-[20px] border border-white/10 bg-white/[0.045] p-5">
+                  <span className="text-[11px] font-semibold tracking-[0.15em] text-[#b9b5ff]">{step.n}</span>
+                  <h3 className="mt-9 text-[15px] font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-[12px] leading-6 text-white/55">{step.text}</p>
+                </article>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="px-6 pb-20">
-            <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-background/40 shadow-2xl">
-              <img src={hero} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
-              <div className="relative m-3 rounded-[2rem] border border-background/50 bg-background/30 px-8 py-20 text-center backdrop-blur-xl md:m-6">
-                <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Your best portrait is one photo away.</h2>
-                <p className="mx-auto mt-4 max-w-lg text-foreground/75">Start free. No sign-up needed to try the studio.</p>
-                <Button asChild size="lg" className="mt-9 h-12 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/90"><Link to="/studio"><Download /> Start creating</Link></Button>
-              </div>
-            </div>
-          </section>
+        <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+          <div className="relative overflow-hidden rounded-[30px] bg-primary px-7 py-14 text-center text-primary-foreground sm:px-12 sm:py-20">
+            <div className="pointer-events-none absolute -left-16 -top-28 size-72 rounded-full border border-white/10" />
+            <div className="pointer-events-none absolute -bottom-48 -right-12 size-96 rounded-full border border-white/10" />
+            <span className="relative inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]"><Sparkles size={12} /> Your next favourite portrait</span>
+            <h2 className="relative mx-auto mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.06em] sm:text-6xl">A fresh perspective looks good on you.</h2>
+            <p className="relative mx-auto mt-5 max-w-md text-sm leading-7 text-primary-foreground/75">Bring one photo. Leave with a portrait that feels like you.</p>
+            <Button asChild size="lg" className="relative mt-8 h-12 rounded-full bg-white px-7 text-sm text-[#252631] shadow-lg hover:bg-white/90">
+              <Link to="/studio">Create your portrait <ArrowRight size={15} /></Link>
+            </Button>
+          </div>
+        </section>
+      </main>
 
-          <footer className="mx-auto mb-8 max-w-fit rounded-full border border-background/60 bg-background/40 px-6 py-3 text-center text-sm text-foreground/70 backdrop-blur-xl">© 2026 Auri. Crafted with care.</footer>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-7 text-[11px] text-muted-foreground sm:px-8">
+          <Link to="/" className="text-base font-semibold tracking-[-0.06em] text-foreground">auri<span className="text-primary">.</span></Link>
+          <span>Thoughtfully made for your best angles. © 2026 Auri.</span>
+          <Link to="/studio" className="font-semibold text-foreground transition hover:text-primary">Go to studio <ArrowRight className="ml-1 inline" size={12} /></Link>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
