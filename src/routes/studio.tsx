@@ -170,7 +170,7 @@ function Studio() {
       <main className="studio-main" id="home">
         <section className="page-heading" aria-labelledby="page-title">
           <div>
-            <p className="eyebrow">YOUR CREATIVE SPACE</p>
+            <p className="eyebrow">Your creative space</p>
             <h1 id="page-title">Avatar <span>studio</span></h1>
             <p className="page-subtitle">A little imagination. A lot of you.</p>
           </div>
@@ -183,7 +183,7 @@ function Studio() {
           <div className="preview-column">
             <div className={`portrait-stage scene-${background}`}>
               <div className="preview-toolbar">
-                <span className="live-pill"><span /> LIVE PREVIEW</span>
+                <span className="live-pill"><span /> Live preview</span>
                 <Button asChild className="download-button" variant="outline" size="sm">
                   <a href={previewImage} download={`${imageName.toLowerCase().replaceAll(" ", "-")}-original.jpg`}>
                     <ArrowDownToLine size={13} /> Save original
@@ -207,7 +207,7 @@ function Studio() {
               </div>
               <div className="preview-caption">
                 <div>
-                  <p className="caption-overline">YOUR AVATAR</p>
+                  <p className="caption-overline">Your avatar</p>
                   <h2>{displayName}</h2>
                 </div>
                 <span className="resolution-pill"><span>✦</span> High resolution</span>
@@ -223,13 +223,13 @@ function Studio() {
 
           <aside className="editor-panel" aria-label="Portrait settings">
             <div className="panel-title">
-              <div><p className="eyebrow">MAKE IT YOURS</p><h2>Your portrait</h2></div>
+              <div><p className="eyebrow">Make it yours</p><h2>Your portrait</h2></div>
               <span className="panel-step">01 <span>/ 03</span></span>
             </div>
 
             <div className="form-section prompt-section">
               <label className="section-heading" htmlFor="avatar-title">
-                <span>Name your avatar</span><span className="optional-label">OPTIONAL</span>
+                <span>Name your avatar</span><span className="optional-label">Optional</span>
               </label>
               <input
                 id="avatar-title"
@@ -321,7 +321,7 @@ function Studio() {
 
         <section className="saved-looks" id="gallery" aria-labelledby="gallery-title">
           <div className="saved-heading">
-            <div><p className="eyebrow">A LITTLE INSPIRATION</p><h2 id="gallery-title">Explore portraits</h2></div>
+            <div><p className="eyebrow">A little inspiration</p><h2 id="gallery-title">Explore portraits</h2></div>
             <Button variant="ghost" size="sm" className="browse-button" onClick={() => document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" })}>
               See all <ArrowRight size={13} />
             </Button>
